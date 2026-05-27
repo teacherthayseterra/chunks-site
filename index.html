@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Thayse Terra — Aprenda inglês com chunks</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a2380;--pink:#e91d64;--purple:#ab2d7f;
+  --bg:#0d1020;--surface:#161b35;--surface2:#1e2447;
+  --text:#f0f2ff;--muted:rgba(240,242,255,0.5);--muted2:rgba(240,242,255,0.2);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,16,32,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--muted2);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.nav-name{font-weight:700;font-size:15px;color:#fff}
+.nav-handle{font-size:11px;color:var(--muted)}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{color:var(--muted);font-size:13px;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--pink);color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85;color:#fff}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(26,35,128,0.4) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 80% 60%,rgba(171,45,127,0.2) 0%,transparent 60%)}
+.hero-inner{max-width:1100px;width:100%;display:flex;align-items:center;gap:60px;position:relative;z-index:1}
+.hero-text{flex:1;min-width:0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(233,29,100,0.15);border:1px solid rgba(233,29,100,0.3);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:#f5a8c8;margin-bottom:24px}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:20px}
+h1 span{background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(14px,2vw,17px);color:var(--muted);margin-bottom:24px;max-width:480px}
+.hero-instruction{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:14px 18px;margin-bottom:28px;display:flex;align-items:flex-start;gap:12px}
+.hero-instruction span{font-size:22px;flex-shrink:0}
+.hero-instruction-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.hero-instruction-text{font-size:13px;color:var(--muted);line-height:1.6}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--pink);color:#fff;padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,opacity .2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9}
+.btn-secondary{background:rgba(255,255,255,0.08);color:#fff;padding:14px 28px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--muted2);transition:background .2s}
+.btn-secondary:hover{background:rgba(255,255,255,0.14)}
+.hero-stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-size:24px;font-weight:800;color:#fff}
+.stat-lbl{font-size:12px;color:var(--muted)}
+.hero-widget{flex-shrink:0;width:340px}
+
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:340px;background:var(--blue);border-radius:36px;overflow:hidden;border:2px solid #222;display:flex;flex-direction:column;box-shadow:0 40px 80px rgba(0,0,0,0.6)}
+.story-bg{flex:1;display:flex;flex-direction:column;background:#22274b}
+.story-header-bar{padding:14px 16px 0}
+.progress-bars{display:flex;gap:3px;margin-bottom:8px}
+.prog-bar{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,0.25)}
+.prog-bar.done{background:rgba(255,255,255,0.85)}
+.s-header{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.handle{font-size:12px;font-weight:600;color:#fff}
+.story-content{flex:1;display:flex;flex-direction:column;padding:12px 16px 10px;gap:9px}
+.story-title{font-size:16px;font-weight:700;color:#fff;line-height:1.3;text-align:center}
+.story-subtitle{font-size:11px;color:rgba(255,255,255,0.55);text-align:center;margin-top:-4px}
+.mode-toggle{display:flex;background:rgba(255,255,255,0.1);border-radius:20px;padding:3px;gap:3px}
+.mode-btn{flex:1;padding:6px 5px;border-radius:16px;border:none;background:transparent;font-size:10px;font-weight:600;cursor:pointer;color:rgba(255,255,255,0.5);line-height:1.2;text-align:center;transition:all .2s}
+.mode-btn.active-words{background:#e91d64;color:#fff}
+.mode-btn.active-chunks{background:var(--blue);color:#fff}
+.mode-btn.active-colloc{background:var(--purple);color:#fff}
+.mode-btn.active-quiz{background:var(--blue);color:#fff}
+.section-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.4);margin-bottom:4px}
+.bank{display:flex;flex-wrap:wrap;gap:5px;min-height:36px;background:rgba(255,255,255,0.06);border-radius:12px;padding:7px 8px;border:1px dashed rgba(255,255,255,0.15)}
+.drop-zone{display:flex;flex-wrap:wrap;gap:5px;min-height:44px;background:rgba(255,255,255,0.04);border-radius:12px;padding:7px 8px;border:1.5px dashed rgba(255,255,255,0.25);transition:background .15s,border-color .15s;align-items:center}
+.drop-zone.drag-over-words{background:rgba(233,29,100,0.15);border-color:#e91d64}
+.drop-zone.drag-over-chunks{background:rgba(26,35,128,0.15);border-color:var(--blue)}
+.drop-placeholder{font-size:11px;color:rgba(255,255,255,0.25);pointer-events:none;width:100%;text-align:center}
+.block{display:inline-flex;flex-direction:column;align-items:flex-start;padding:5px 9px;border-radius:8px;cursor:grab;user-select:none;font-size:12px;font-weight:600;line-height:1.2;touch-action:none;transition:opacity .15s,transform .1s}
+.block:active{transform:scale(1.05);opacity:.8;cursor:grabbing}
+.block .meaning{font-size:9px;font-weight:400;margin-top:2px;opacity:.75}
+.block.dragging{opacity:.3}
+.word-block{background:rgba(233,29,100,0.25);color:#f5a8c8;border:.5px solid rgba(233,29,100,0.5)}
+.word-block .meaning{color:#e91d64}
+.chunk-block{background:rgba(26,35,128,0.25);color:#8fa3e8;border:.5px solid rgba(26,35,128,0.5)}
+.chunk-block .meaning{color:#fff}
+.result-box{background:rgba(255,255,255,0.07);border-radius:10px;padding:7px 10px;min-height:34px}
+.result-sentence{font-size:13px;font-weight:600;color:#fff;line-height:1.4}
+.result-sentence.empty{color:rgba(255,255,255,0.25);font-weight:400;font-size:11px}
+.result-translation{font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;font-style:italic}
+#trans-chunks{color:#fff}
+.feedback{border-radius:10px;padding:7px 10px;font-size:11px;line-height:1.5;color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.05);border:.5px solid rgba(255,255,255,0.1);min-height:32px}
+.feedback.ok-words{background:rgba(233,29,100,0.2);color:#f5a8c8;border-color:rgba(233,29,100,0.4)}
+.feedback.ok-chunks{background:rgba(26,35,128,0.2);color:#8fa3e8;border-color:rgba(26,35,128,0.4)}
+.feedback.err{background:rgba(224,75,74,0.15);color:#F09595;border-color:rgba(224,75,74,0.3)}
+.insight{border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.5;font-style:italic}
+.insight-words{background:rgba(233,29,100,0.15);color:rgba(240,153,123,.9);border:.5px solid rgba(233,29,100,0.3)}
+.insight-chunks{background:rgba(26,35,128,0.15);color:rgba(93,202,165,.9);border:.5px solid rgba(26,35,128,0.3)}
+.btn-row{display:flex;gap:6px}
+.btn{flex:1;padding:8px 10px;border-radius:10px;border:none;font-size:12px;font-weight:700;cursor:pointer}
+.btn-clear{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7)}
+.btn-check-words{background:#e91d64;color:#fff}
+.btn-check-chunks{background:var(--blue);color:#fff}
+.story-footer{padding:8px 16px 14px;text-align:center}
+.swipe-cta{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:.03em}
+.cta-badge{display:inline-block;margin-top:5px;background:var(--purple);color:#f5c6e8;font-size:11px;font-weight:700;padding:5px 16px;border-radius:20px}
+
+.colloc-sentence{font-size:12px;color:#fff;line-height:1.6;background:rgba(255,255,255,0.06);border-radius:10px;padding:7px 10px;font-style:italic}
+.hl-colloc{font-style:normal;font-weight:700;border-radius:4px;padding:1px 3px}
+.c1{background:rgba(233,29,100,0.3);color:#f5a8c8}
+.c2{background:rgba(171,45,127,0.35);color:#e8a8d8}
+.c4{background:rgba(26,35,128,0.3);color:#8fa3e8}
+.colloc-sentence-pt{font-size:10px;color:#fff;font-style:italic;margin-top:3px;padding:0 2px}
+.colloc-card{background:rgba(255,255,255,0.05);border:.5px solid rgba(255,255,255,0.12);border-radius:10px;padding:7px 10px;margin-top:6px}
+.colloc-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:4px}
+.c1-tag{background:rgba(233,29,100,0.25);color:#f5a8c8}
+.c2-tag{background:rgba(171,45,127,0.3);color:#e8a8d8}
+.c4-tag{background:rgba(26,35,128,0.4);color:#8fa3e8}
+.colloc-pair{display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.colloc-word{font-size:13px;font-weight:700;color:#fff}
+.colloc-plus{font-size:11px;color:rgba(255,255,255,0.4)}
+.colloc-rule{font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:4px}
+.colloc-ex{font-size:11px;color:rgba(255,255,255,0.85)}
+.colloc-pt{font-size:10px;color:#fff;font-style:italic;margin-top:2px}
+.colloc-divider{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.35);text-align:center;margin:8px 0 5px;position:relative}
+.colloc-divider::before,.colloc-divider::after{content:'';position:absolute;top:50%;width:28%;height:.5px;background:rgba(255,255,255,0.15)}
+.colloc-divider::before{left:0}.colloc-divider::after{right:0}
+.colloc-sentence2{font-size:11px;color:rgba(255,255,255,0.85);line-height:1.6;background:rgba(255,255,255,0.06);border-radius:10px;padding:6px 10px;font-style:italic}
+
+.qz-flag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px}
+.qz-sentence{font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,0.06);border-radius:10px;padding:9px 12px;margin-bottom:3px;line-height:1.5}
+.qz-blank{display:inline-block;min-width:40px;border-bottom:2.5px solid #e91d64;color:#e91d64;text-align:center;padding:0 4px;font-style:italic;transition:color .2s,border-color .2s}
+.qz-pt-transl{font-size:10px;color:rgba(255,255,255,0.35);font-style:italic;margin-bottom:7px;padding:0 2px}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:5px}
+.qz-opt{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:9px;padding:8px 10px;color:rgba(255,255,255,0.85);font-size:12px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+.qz-opt:hover:not([disabled]){background:rgba(233,29,100,0.15);border-color:rgba(233,29,100,0.4)}
+.qz-opt.qz-correct{background:rgba(40,190,100,0.18);border-color:#28be64;color:#5fdc97}
+.qz-opt.qz-wrong{background:rgba(233,29,100,0.18);border-color:#e91d64;color:#ff6fa0}
+.qz-opt.qz-reveal{background:rgba(40,190,100,0.08);border-color:rgba(40,190,100,0.25);color:rgba(95,220,151,0.6)}
+.qz-feedback{font-size:11px;line-height:1.6;border-radius:8px;padding:7px 9px;margin-top:2px}
+.qz-feedback.ok{background:rgba(40,190,100,0.12);border:1px solid rgba(40,190,100,0.25);color:#5fdc97}
+.qz-feedback.bad{background:rgba(233,29,100,0.1);border:1px solid rgba(233,29,100,0.25);color:#ff9bbf}
+.hidden{display:none!important}
+
+section{padding:80px 24px}
+.section-inner{max-width:1100px;margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(233,29,100,0.12);border:1px solid rgba(233,29,100,0.25);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:#f5a8c8;margin-bottom:20px;letter-spacing:.05em;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:12px;line-height:1.2}
+h2 span{background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-sub{font-size:16px;color:var(--muted);max-width:520px;margin-bottom:48px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.step{background:var(--surface);border:1px solid var(--muted2);border-radius:20px;padding:28px 24px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateY(-4px);border-color:rgba(233,29,100,0.4)}
+.step-num{font-size:56px;font-weight:900;color:rgba(255,255,255,0.04);position:absolute;top:-8px;right:16px;line-height:1}
+.step-icon{font-size:28px;margin-bottom:12px}
+.step h3{font-size:17px;font-weight:700;margin-bottom:8px;color:#fff}
+.step p{font-size:14px;color:var(--muted);line-height:1.6}
+
+.benefits-section{background:var(--surface)}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.benefit{display:flex;gap:16px;align-items:flex-start;background:var(--surface2);border:1px solid var(--muted2);border-radius:16px;padding:22px 20px;transition:border-color .2s}
+.benefit:hover{border-color:rgba(171,45,127,0.5)}
+.benefit-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(233,29,100,0.2),rgba(171,45,127,0.2));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.benefit h3{font-size:15px;font-weight:700;margin-bottom:5px;color:#fff}
+.benefit p{font-size:13px;color:var(--muted);line-height:1.6}
+
+.cta-section{background:linear-gradient(135deg,rgba(26,35,128,0.4),rgba(171,45,127,0.3));border-top:1px solid var(--muted2);border-bottom:1px solid var(--muted2);text-align:center;padding:80px 24px}
+.cta-section h2{margin-bottom:14px}
+.cta-section p{font-size:16px;color:var(--muted);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+
+footer{padding:32px 24px;text-align:center;border-top:1px solid var(--muted2)}
+footer p{font-size:13px;color:var(--muted)}
+footer a{color:#f5a8c8;text-decoration:none}
+
+@media(max-width:768px){
+  .hero-inner{flex-direction:column;text-align:center}
+  .hero-sub{max-width:100%;margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-widget{width:100%;display:flex;justify-content:center}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-avatar">TT</div>
+    <div>
+      <div class="nav-name">Thayse Terra</div>
+      <div class="nav-handle">@teacher_thayseterra</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#beneficios">Benefícios</a>
+    <a href="#comecar" class="nav-cta">Começar agora</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Aprenda inglês com chunks</div>
+      <h1>Aprenda inglês com <span>chunks</span></h1>
+      <p class="hero-sub">Pare de decorar palavras soltas. Com a técnica de chunks, você pensa, fala e entende inglês em blocos naturais — igual a inglês falado.</p>
+      <div class="hero-instruction">
+        <span>👉</span>
+        <div>
+          <div class="hero-instruction-title">Experimente agora ao lado</div>
+          <div class="hero-instruction-text">Tente montar a frase <em>"Eu preciso falar com meu chefe sobre isso"</em> primeiro no modo <strong style="color:#f5a8c8">Palavras</strong> e depois no modo <strong style="color:#8fa3e8">Chunks</strong>. Sinta na prática como seu cérebro trabalha diferente em cada um.</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="https://linktr.ee/teacherthayseterra" target="_blank" class="btn-primary">Quero aprender assim 🚀</a>
+        <a href="#como-funciona" class="btn-secondary">Ver como funciona</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">3×</span><span class="stat-lbl">menos esforço cognitivo</span></div>
+        <div class="stat"><span class="stat-num">+40%</span><span class="stat-lbl">retenção de vocabulário</span></div>
+      </div>
+    </div>
+    <div class="hero-widget">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="story-bg">
+            <div class="story-header-bar">
+              <div class="progress-bars">
+                <div class="prog-bar done"></div><div class="prog-bar done"></div><div class="prog-bar"></div>
+              </div>
+              <div class="s-header">
+                <div class="avatar">TT</div>
+                <div><div class="handle">@teacher_thayseterra</div></div>
+              </div>
+            </div>
+            <div class="story-content">
+              <div>
+                <div class="story-title">Seu cérebro no limite vs. no fluxo</div>
+                <div class="story-subtitle">Monte a mesma frase nos dois modos e sinta a diferença</div>
+              </div>
+              <div class="mode-toggle">
+                <button class="mode-btn active-words" id="btn-words" onclick="setMode('words')">Palavras<br><span style="font-weight:400">luta</span></button>
+                <button class="mode-btn" id="btn-chunks" onclick="setMode('chunks')">Chunks<br><span style="font-weight:400">flui</span></button>
+                <button class="mode-btn" id="btn-colloc" onclick="setMode('colloc')">Colocações</button>
+                <button class="mode-btn" id="btn-quiz" onclick="setMode('quiz')">Quiz</button>
+              </div>
+
+              <div id="panel-words">
+                <div class="section-lbl">Banco — arraste para montar</div>
+                <div class="bank" id="bank-words"></div>
+                <div style="height:5px"></div>
+                <div class="section-lbl">Sua frase</div>
+                <div class="drop-zone" id="drop-words"><span class="drop-placeholder" id="ph-words">solte aqui...</span></div>
+                <div style="height:5px"></div>
+                <div class="result-box">
+                  <div class="result-sentence empty" id="result-words">monte a frase acima</div>
+                  <div class="result-translation" id="trans-words"></div>
+                </div>
+                <div style="height:5px"></div>
+                <div class="feedback" id="fb-words">9 palavras. 9 decisões. Vai lá!</div>
+                <div style="height:5px"></div>
+                <div class="btn-row">
+                  <button class="btn btn-clear" onclick="clearDrop('words')">Limpar</button>
+                  <button class="btn btn-check-words" onclick="check('words')">Verificar</button>
+                </div>
+                <div style="height:5px"></div>
+                <div class="insight insight-words">Percebeu o esforço? Cada palavra exige uma decisão separada do cérebro...</div>
+              </div>
+
+              <div id="panel-chunks" style="display:none">
+                <div class="section-lbl">Banco — arraste para montar</div>
+                <div class="bank" id="bank-chunks"></div>
+                <div style="height:5px"></div>
+                <div class="section-lbl">Sua frase</div>
+                <div class="drop-zone" id="drop-chunks"><span class="drop-placeholder" id="ph-chunks">solte aqui...</span></div>
+                <div style="height:5px"></div>
+                <div class="result-box">
+                  <div class="result-sentence empty" id="result-chunks">monte a frase acima</div>
+                  <div class="result-translation" id="trans-chunks"></div>
+                </div>
+                <div style="height:5px"></div>
+                <div class="feedback" id="fb-chunks">Só 3 blocos. Sente a diferença!</div>
+                <div style="height:5px"></div>
+                <div class="btn-row">
+                  <button class="btn btn-clear" onclick="clearDrop('chunks')">Limpar</button>
+                  <button class="btn btn-check-chunks" onclick="check('chunks')">Verificar</button>
+                </div>
+                <div style="height:5px"></div>
+                <div class="insight insight-chunks">3 blocos. 3 decisões. Mesma frase — cérebro trabalhou 3× menos!</div>
+              </div>
+
+              <div id="panel-colloc" style="display:none">
+                <div class="section-lbl" style="margin-bottom:5px">Palavras que andam juntas</div>
+                <div class="colloc-sentence">"I <span class="hl-colloc c1">need to</span> <span class="hl-colloc c4">talk to</span> my boss about it."</div>
+                <div class="colloc-sentence-pt">Eu preciso falar com o meu chefe sobre isso.</div>
+                <div style="height:7px"></div>
+                <div class="colloc-card">
+                  <div class="colloc-tag c1-tag">need to + verbo</div>
+                  <div class="colloc-pair"><span class="colloc-word">need to</span><span class="colloc-plus">+</span><span class="colloc-word">verbo</span></div>
+                  <div class="colloc-rule">O "to" gruda no "need" — sempre juntos</div>
+                  <div class="colloc-ex">I <strong>need to</strong> talk to my boss.</div>
+                  <div class="colloc-pt">Eu preciso falar com meu chefe.</div>
+                </div>
+                <div class="colloc-card">
+                  <div class="colloc-tag c4-tag">talk to + pessoa</div>
+                  <div class="colloc-pair"><span class="colloc-word">talk to</span><span class="colloc-plus">+</span><span class="colloc-word">someone</span></div>
+                  <div class="colloc-rule">❌ talk with (menos natural)</div>
+                  <div class="colloc-ex">I need to <strong>talk to</strong> my boss.</div>
+                </div>
+                <div class="colloc-divider">Outros exemplos</div>
+                <div class="colloc-sentence2">"Someone <span class="hl-colloc c1">made a mistake</span> and my boss is <span class="hl-colloc c2">good at</span> solving issues."</div>
+                <div class="colloc-sentence-pt">Alguém cometeu um erro e meu chefe é bom em resolver problemas.</div>
+                <div style="height:7px"></div>
+                <div class="colloc-card">
+                  <div class="colloc-tag c1-tag">make a mistake</div>
+                  <div class="colloc-pair"><span class="colloc-word">make</span><span class="colloc-plus">a</span><span class="colloc-word">mistake</span></div>
+                  <div class="colloc-rule">❌ do a mistake · ❌ commit a mistake</div>
+                </div>
+                <div class="colloc-card">
+                  <div class="colloc-tag c2-tag">adjetivo + preposição</div>
+                  <div class="colloc-pair"><span class="colloc-word">good</span><span class="colloc-plus">+</span><span class="colloc-word">at</span></div>
+                  <div class="colloc-rule">❌ good in · ❌ good for</div>
+                </div>
+                <div style="height:7px"></div>
+                <div class="insight insight-chunks">Colocações são combinações fixas que o nativo usa no piloto automático. 🧩</div>
+              </div>
+
+              <div id="panel-quiz" style="display:none">
+                <div class="section-lbl" style="margin-bottom:5px">Quiz — complete a colocação</div>
+                <div id="qz-pt-block">
+                  <div class="qz-flag">🇧🇷 Português</div>
+                  <div class="qz-sentence">Tudo depende <span class="qz-blank" id="qz-blank-pt">___</span> você.</div>
+                  <div class="qz-pt-transl">It all depends ___ you.</div>
+                  <div class="qz-opts" id="qz-opts-pt">
+                    <button class="qz-opt" onclick="qzAnswer('pt','para','de')">para</button>
+                    <button class="qz-opt" onclick="qzAnswer('pt','de','de')">de</button>
+                    <button class="qz-opt" onclick="qzAnswer('pt','com','de')">com</button>
+                    <button class="qz-opt" onclick="qzAnswer('pt','em','de')">em</button>
+                  </div>
+                  <div class="qz-feedback hidden" id="qz-fb-pt"></div>
+                </div>
+                <div id="qz-en-block" class="hidden" style="margin-top:9px">
+                  <div class="qz-flag">🇬🇧 Inglês</div>
+                  <div class="qz-sentence">It all depends <span class="qz-blank" id="qz-blank-en">___</span> you.</div>
+                  <div class="qz-opts" id="qz-opts-en">
+                    <button class="qz-opt" onclick="qzAnswer('en','of','on')">of</button>
+                    <button class="qz-opt" onclick="qzAnswer('en','on','on')">on</button>
+                    <button class="qz-opt" onclick="qzAnswer('en','from','on')">from</button>
+                    <button class="qz-opt" onclick="qzAnswer('en','in','on')">in</button>
+                  </div>
+                  <div class="qz-feedback hidden" id="qz-fb-en"></div>
+                </div>
+                <button class="btn btn-check-chunks" id="qz-reset-btn" style="display:none;margin-top:7px;width:100%" onclick="qzReset()">Tentar de novo 🔄</button>
+              </div>
+            </div>
+            <div class="story-footer">
+              <div class="swipe-cta">quer aprender assim do zero?</div>
+              <a href="#comecar" class="cta-badge" style="text-decoration:none;cursor:pointer">começa aqui ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-inner">
+    <div class="tag">✦ Metodologia</div>
+    <h2>Como o método <span>chunks</span> funciona</h2>
+    <p class="section-sub">Em vez de aprender palavras isoladas, você aprende blocos prontos que o cérebro processa como <strong style="color:#fff">uma única unidade</strong>.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">🧩</div>
+        <h3>Você aprende em blocos</h3>
+        <p>Chunks são combinações de palavras que andam juntas — "need to", "talk to", "make a mistake". Um bloco = uma decisão cognitiva.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">⚡</div>
+        <h3>Seu cérebro trabalha menos</h3>
+        <p>Ao processar "talk to my boss" como um único bloco, você libera memória de trabalho para pensar no que quer dizer — não em como dizer. Por isso não se preocupa com dúvidas que não deveriam existir, exemplo: <em>in</em>, <em>on</em> ou <em>at</em>?</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🎯</div>
+        <h3>Você soa natural</h3>
+        <p>No piloto automático! Ao aprender assim, você elimina traduções mentais e ganha fluência real e natural.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon">📈</div>
+        <h3>Retenção muito maior</h3>
+        <p>Seu cérebro grava blocos com significado muito mais facilmente que palavras soltas. Além disso, contexto e padrão te dão mais habilidade em modular e adquirir outras estruturas de modo mais natural e eficiente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAÇÃO -->
+<section style="padding:80px 24px;background:var(--surface)">
+  <div class="section-inner">
+    <div class="tag">✦ Na prática</div>
+    <h2>O que muda no seu <span>cérebro</span></h2>
+    <p class="section-sub">A diferença entre o aprendizado tradicional e o aprendizado por chunks não é apenas metodológica — é neurológica.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:48px">
+      <div style="background:rgba(233,29,100,0.07);border:1px solid rgba(233,29,100,0.2);border-radius:20px;padding:28px 24px">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#f5a8c8;margin-bottom:16px">❌ Aprendizado tradicional</div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:14px">Para dizer uma frase, você pensa em cada peça separadamente:</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(240,242,255,0.75)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(233,29,100,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#f5a8c8;flex-shrink:0">1</span>sujeito</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(240,242,255,0.75)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(233,29,100,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#f5a8c8;flex-shrink:0">2</span>tempo verbal</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(240,242,255,0.75)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(233,29,100,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#f5a8c8;flex-shrink:0">3</span>verbo</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(240,242,255,0.75)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(233,29,100,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#f5a8c8;flex-shrink:0">4</span>preposição</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(240,242,255,0.75)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(233,29,100,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#f5a8c8;flex-shrink:0">5</span>ordem</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(240,242,255,0.75)"><span style="width:24px;height:24px;border-radius:50%;background:rgba(233,29,100,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#f5a8c8;flex-shrink:0">6</span>pronúncia</li>
+        </ul>
+      </div>
+      <div style="background:rgba(26,35,128,0.15);border:1px solid rgba(26,35,128,0.4);border-radius:20px;padding:28px 24px">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#8fa3e8;margin-bottom:16px">✅ Aprendizado por chunks</div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:14px">O cérebro recupera o bloco inteiro de uma vez:</p>
+        <div style="background:rgba(26,35,128,0.3);border:1px solid rgba(26,35,128,0.5);border-radius:12px;padding:16px 18px;margin-bottom:16px">
+          <div style="font-size:18px;font-weight:700;color:#8fa3e8;font-style:italic">"I'm looking forward to…"</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">→ recuperado como um bloco único</div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);font-style:italic">Uma decisão. Zero tradução mental. Fala que flui.</p>
+      </div>
+    </div>
+    <div style="background:var(--surface2);border:1px solid var(--muted2);border-radius:20px;padding:32px 28px">
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px">Para o aluno adulto</div>
+      <h3 style="font-size:clamp(1.2rem,3vw,1.6rem);font-weight:800;color:#fff;margin-bottom:8px">O que isso muda na prática?</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:24px;max-width:560px">Especialmente em adultos, memória procedural e padrões frequentes ajudam a compensar a dificuldade maior com gramática abstrata. Os resultados aparecem cedo e são concretos:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <div style="display:flex;align-items:flex-start;gap:12px"><span style="font-size:18px;flex-shrink:0">⚡</span><div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:3px">Speaking inicial mais rápido</div><div style="font-size:12px;color:var(--muted)">Você começa a falar muito antes do que imagina</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px"><span style="font-size:18px;flex-shrink:0">🧠</span><div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:3px">Menos tradução mental</div><div style="font-size:12px;color:var(--muted)">Você pensa em inglês, não em português primeiro</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px"><span style="font-size:18px;flex-shrink:0">👂</span><div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:3px">Listening melhora mais rápido</div><div style="font-size:12px;color:var(--muted)">Reconhecer blocos agiliza a compreensão auditiva</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px"><span style="font-size:18px;flex-shrink:0">😌</span><div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:3px">Menos ansiedade ao falar</div><div style="font-size:12px;color:var(--muted)">Com blocos prontos, a insegurança diminui</div></div></div>
+        <div style="display:flex;align-items:flex-start;gap:12px"><span style="font-size:18px;flex-shrink:0">🎯</span><div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:3px">Sensação de automaticidade</div><div style="font-size:12px;color:var(--muted)">As frases saem sem você precisar "calcular"</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section id="beneficios" class="benefits-section">
+  <div class="section-inner">
+    <div class="tag">✦ Benefícios</div>
+    <h2>Por que aprender com <span>chunks</span> muda tudo</h2>
+    <p class="section-sub">A diferença entre quem trava e quem fala com naturalidade está no que o cérebro armazena.</p>
+    <div class="benefits-grid">
+      <div class="benefit">
+        <div class="benefit-icon">🧠</div>
+        <div>
+          <h3>Menos sobrecarga cognitiva</h3>
+          <p>Em vez de 9 decisões por frase, você toma 3. Seu cérebro fica livre para construir ideias maiores e mais complexas.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">💬</div>
+        <div>
+          <h3>Fala sem travar</h3>
+          <p>Com chunks familiarizados, você não precisa construir frases do zero em tempo real. As palavras saem naturalmente.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🎙️</div>
+        <div>
+          <h3>Pronúncia e ritmo naturais</h3>
+          <p>Chunks ensinados em voz alta treinam o ritmo do inglês. Entonação e ritmo vêm juntos, ajudando você não só a falar bem, mas a entender mais o inglês nativo também!</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">📚</div>
+        <div>
+          <h3>Vocabulário em contexto</h3>
+          <p>Você não aprende "make" isolado — aprende "make a mistake", "make a decision", "make sense". Muito mais útil do que perder tempo confuso entre usar "do" ou "make".</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🔍</div>
+        <div>
+          <h3>Percepção e reconhecimento</h3>
+          <p>Contexto + padrão = percepção. Seu cérebro entende os blocos com significado muito mais facilmente, ajudando você a reconhecer cenários apropriados de quando e como usar seu inglês!</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🌐</div>
+        <div>
+          <h3>Inglês de verdade</h3>
+          <p>Não o inglês do livro didático — o inglês das reuniões, das séries, dos podcasts e das conversas do dia a dia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="comecar">
+  <div class="section-inner">
+    <div class="tag" style="display:inline-flex;margin-bottom:20px">✦ Comece hoje</div>
+    <h2>Pronto para <span>parar de travar</span> em inglês?</h2>
+    <p>Junte-se a mim e aprenda inglês do jeito que o cérebro foi feito para aprender, em chunks!</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="https://linktr.ee/teacherthayseterra" target="_blank" class="btn-primary" style="font-size:16px;padding:16px 36px">Quero começar agora 🚀</a>
+      <a href="https://wa.link/u8zwj5" target="_blank" class="btn-secondary" style="font-size:16px;padding:16px 36px">Falar com a Teacher Thayse Terra</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Teacher Thayse Terra · <a href="#">Instagram</a> · Feito com 💙 para quem quer falar inglês de verdade</p>
+</footer>
+
+<script>
+const DATA={
+  words:{
+    items:shuffle([{text:"I",meaning:"eu"},{text:"need",meaning:"precisar"},{text:"to",meaning:"para"},{text:"talk",meaning:"falar"},{text:"to",meaning:"com"},{text:"my",meaning:"meu"},{text:"boss",meaning:"chefe"},{text:"about",meaning:"sobre"},{text:"this",meaning:"isso"}]),
+    correct:"i need to talk to my boss about this",
+    translation:"Eu preciso falar com meu chefe sobre isso"
+  },
+  chunks:{
+    items:shuffle([{text:"I need to",meaning:"eu preciso (+ ação)"},{text:"talk to my boss",meaning:"falar com meu chefe"},{text:"about this",meaning:"sobre isso"}]),
+    correct:"i need to talk to my boss about this",
+    translation:"Eu preciso falar com meu chefe sobre isso"
+  }
+};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setMode(m){
+  ['words','chunks','colloc','quiz'].forEach(p=>document.getElementById('panel-'+p).style.display=p===m?'':'none');
+  document.getElementById('btn-words').className='mode-btn'+(m==='words'?' active-words':'');
+  document.getElementById('btn-chunks').className='mode-btn'+(m==='chunks'?' active-chunks':'');
+  document.getElementById('btn-colloc').className='mode-btn'+(m==='colloc'?' active-colloc':'');
+  document.getElementById('btn-quiz').className='mode-btn'+(m==='quiz'?' active-quiz':'');
+}
+function makeBlock(item,type){
+  const div=document.createElement('div');
+  div.className='block '+(type==='words'?'word-block':'chunk-block');
+  div.dataset.type=type;
+  div.innerHTML=item.text+'<span class="meaning">'+item.meaning+'</span>';
+  div.draggable=true;
+  div.addEventListener('dragstart',()=>{dragSrc=div;setTimeout(()=>div.classList.add('dragging'),0)});
+  div.addEventListener('dragend',()=>div.classList.remove('dragging'));
+  addTouch(div,type);
+  return div;
+}
+let dragSrc=null;
+function setupDrop(zoneId,type){
+  const zone=document.getElementById(zoneId);
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over-'+type)});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over-'+type));
+  zone.addEventListener('drop',e=>{
+    e.preventDefault();zone.classList.remove('drag-over-'+type);
+    if(dragSrc&&dragSrc.dataset.type===type){zone.appendChild(dragSrc);dragSrc.classList.remove('dragging');updateResult(type)}
+    dragSrc=null;
+  });
+}
+function addTouch(el,type){
+  let clone=null,offX=0,offY=0;
+  el.addEventListener('touchstart',e=>{
+    const t=e.touches[0],r=el.getBoundingClientRect();
+    offX=t.clientX-r.left;offY=t.clientY-r.top;
+    clone=el.cloneNode(true);
+    clone.style.cssText=`position:fixed;pointer-events:none;opacity:.9;z-index:9999;transform:scale(1.08);left:${t.clientX-offX}px;top:${t.clientY-offY}px;`;
+    document.body.appendChild(clone);el.classList.add('dragging');e.preventDefault();
+  },{passive:false});
+  el.addEventListener('touchmove',e=>{
+    const t=e.touches[0];
+    if(clone){clone.style.left=(t.clientX-offX)+'px';clone.style.top=(t.clientY-offY)+'px';}
+    e.preventDefault();
+  },{passive:false});
+  el.addEventListener('touchend',e=>{
+    if(clone){clone.remove();clone=null;}el.classList.remove('dragging');
+    const t=e.changedTouches[0],dropId=type==='words'?'drop-words':'drop-chunks';
+    const zone=document.getElementById(dropId),zr=zone.getBoundingClientRect();
+    if(t.clientX>=zr.left&&t.clientX<=zr.right&&t.clientY>=zr.top&&t.clientY<=zr.bottom){zone.appendChild(el);updateResult(type);}
+    e.preventDefault();
+  },{passive:false});
+}
+function updateResult(type){
+  const blocks=[...document.getElementById('drop-'+type).querySelectorAll('.block')];
+  const ph=document.getElementById('ph-'+type);
+  if(ph)ph.style.display=blocks.length?'none':'';
+  const sentence=blocks.map(b=>b.childNodes[0].textContent.trim()).join(' ');
+  const rEl=document.getElementById('result-'+type);
+  rEl.textContent=sentence||'monte a frase acima';
+  rEl.className='result-sentence'+(sentence?'':' empty');
+  document.getElementById('trans-'+type).textContent='';
+  const fb=document.getElementById('fb-'+type);
+  fb.textContent=type==='words'?'9 palavras. 9 decisões. Vai lá!':'Só 3 blocos. Sente a diferença!';
+  fb.className='feedback';
+}
+function check(type){
+  const blocks=[...document.getElementById('drop-'+type).querySelectorAll('.block')];
+  const sentence=blocks.map(b=>b.childNodes[0].textContent.trim()).join(' ');
+  const fb=document.getElementById('fb-'+type),tr=document.getElementById('trans-'+type);
+  if(!sentence){fb.textContent='Monte a frase primeiro!';fb.className='feedback err';return;}
+  const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+  if(norm(sentence)===DATA[type].correct){
+    fb.textContent=type==='words'?'Certo! Mas sentiu? 9 peças soltas — seu cérebro decidiu cada uma.':'Perfeito! 3 blocos, mesma frase — cérebro livre pra pensar no que dizer!';
+    fb.className='feedback ok-'+(type==='words'?'words':'chunks');
+    tr.textContent='→ '+DATA[type].translation;
+    document.getElementById('result-'+type).className='result-sentence';
+  }else{
+    fb.textContent=type==='words'?'Ainda não — tente reorganizar as palavras.':'Ainda não! Reordene os chunks.';
+    fb.className='feedback err';
+  }
+}
+function clearDrop(type){
+  const zone=document.getElementById('drop-'+type),bank=document.getElementById('bank-'+type);
+  [...zone.querySelectorAll('.block')].forEach(b=>bank.appendChild(b));
+  const ph=document.getElementById('ph-'+type);if(ph)ph.style.display='';
+  document.getElementById('result-'+type).textContent='monte a frase acima';
+  document.getElementById('result-'+type).className='result-sentence empty';
+  document.getElementById('trans-'+type).textContent='';
+  const fb=document.getElementById('fb-'+type);
+  fb.textContent=type==='words'?'9 palavras. 9 decisões. Vai lá!':'Só 3 blocos. Sente a diferença!';
+  fb.className='feedback';
+}
+function buildBanks(){
+  ['words','chunks'].forEach(type=>{
+    const bank=document.getElementById('bank-'+type);
+    DATA[type].items.forEach(item=>bank.appendChild(makeBlock(item,type)));
+    setupDrop('drop-'+type,type);
+  });
+}
+buildBanks();
+function qzAnswer(phase,chosen,correct){
+  const opts=document.querySelectorAll('#qz-opts-'+phase+' .qz-opt');
+  const blank=document.getElementById('qz-blank-'+phase);
+  const fb=document.getElementById('qz-fb-'+phase);
+  opts.forEach(b=>b.setAttribute('disabled',true));
+  blank.textContent=chosen;
+  if(chosen===correct){
+    blank.style.color='#5fdc97';blank.style.borderBottomColor='#28be64';
+    opts.forEach(b=>{if(b.textContent===chosen)b.classList.add('qz-correct')});
+    fb.className='qz-feedback ok';
+    if(phase==='pt'){fb.innerHTML='✅ <strong>Depende de</strong> — agora em inglês é a mesma preposição?';fb.classList.remove('hidden');setTimeout(()=>document.getElementById('qz-en-block').classList.remove('hidden'),700);}
+    else{fb.innerHTML='✅ <strong>Depend on</strong> — em português: depende <em>de</em>. Nunca <em>depend of</em>!';fb.classList.remove('hidden');document.getElementById('qz-reset-btn').style.display='';}
+  }else{
+    blank.style.color='#ff6fa0';blank.style.borderBottomColor='#e91d64';
+    opts.forEach(b=>{if(b.textContent===chosen)b.classList.add('qz-wrong');if(b.textContent===correct)b.classList.add('qz-reveal')});
+    fb.className='qz-feedback bad';
+    if(phase==='pt'){fb.innerHTML='❌ É <strong>depende de</strong> — não '+chosen+'.';fb.classList.remove('hidden');setTimeout(()=>document.getElementById('qz-en-block').classList.remove('hidden'),900);}
+    else{fb.innerHTML='❌ É <strong>depend on</strong> — não <em>'+chosen+'</em>!';fb.classList.remove('hidden');document.getElementById('qz-reset-btn').style.display='';}
+  }
+}
+function qzReset(){
+  ['pt','en'].forEach(phase=>{
+    const blank=document.getElementById('qz-blank-'+phase);
+    blank.textContent='___';blank.style.color='';blank.style.borderBottomColor='';
+    document.querySelectorAll('#qz-opts-'+phase+' .qz-opt').forEach(b=>{b.removeAttribute('disabled');b.className='qz-opt'});
+    const fb=document.getElementById('qz-fb-'+phase);fb.className='qz-feedback hidden';fb.innerHTML='';
+  });
+  document.getElementById('qz-en-block').classList.add('hidden');
+  document.getElementById('qz-reset-btn').style.display='none';
+}
+</script>
+</body>
+</html>
